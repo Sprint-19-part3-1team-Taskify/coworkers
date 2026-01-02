@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+:root {
+  --background: var(--color-background-primary);
+  --foreground: var(--color-text-primary);
+}
+
+@theme {
+  /* Spacing base unit: p-1 = 1px */
+  --spacing: 1px;
+
+  /* Breakpoints - 프로젝트 반응형 기준 */
+  --breakpoint-sm: 640px; /* 모바일 기준 */
+  --breakpoint-lg: 1024px; /* 태블릿/데스크탑 기준 */
+
+  /* Map base colors to tokens */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Font sizes + line-heights */
+  --text-4xl: 40px;
+  --leading-4xl: 48px;
+  --text-3xl: 32px;
+  --leading-3xl: 38px;
+  --text-2xl: 24px;
+  --leading-2xl: 28px;
+  --text-xl: 20px;
+  --leading-xl: 24px;
+  --text-2lg: 18px;
+  --leading-2lg: 21px;
+  --text-lg: 16px;
+  --leading-lg: 19px;
+  --text-md: 14px;
+  --leading-md: 17px;
+  --text-sm: 13px;
+  --leading-sm: 16px;
+  --text-xs: 12px;
+  --leading-xs: 14px;
+
+  /* Color */
+  --color-brand-primary: #10b981;
+  --color-brand-secondary: #34d399;
+  --color-brand-tertiary: #a3e635;
+  /* Gradient token: primary -> tertiary */
+  --color-brand-gradient: linear-gradient(
+    90deg,
+    var(--color-brand-primary) 0%,
+    var(--color-brand-tertiary) 100%
+  );
+
+  --color-point-purple: #a855f7;
+  --color-point-blue: #3b82f6;
+  --color-point-cyan: #06b6d4;
+  --color-point-pink: #ec4899;
+  --color-point-rose: #f43f5e;
+  --color-point-orange: #f97316;
+  --color-point-yellow: #eab308;
+
+  /* Background */
+  --color-background-primary: #0f172a;
+  --color-background-secondary: #1e293b;
+  --color-background-tertiary: #334155;
+  --color-background-inverse: #ffffff;
+
+  /* Interaction */
+  --color-interaction-inactive: #94a3b8;
+  --color-interaction-hover: #059669;
+  --color-interaction-pressed: #047857;
+  --color-interaction-focus: #10b981;
+
+  --color-border-primary: #f8fafc32;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #e2e8f0;
+  --color-text-default: #64748b;
+  --color-text-inverse: #ffffff;
+  --color-text-disabled: #94a3b8;
+
+  --color-status-danger: #dc2626;
+
+  --color-icon-primary: #64748b;
+  --color-icon-inverse: #f8fafc;
+  --color-icon-brand: #10b981;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+@layer utilities {
+  .font-regular {
+    font-family: "Pretendard", sans-serif;
+    font-weight: 400;
+  }
+
+  .font-medium {
+    font-family: "Pretendard", sans-serif;
+    font-weight: 500;
+  }
+
+  .font-semibold {
+    font-family: "Pretendard", sans-serif;
+    font-weight: 600;
+  }
+
+  .font-bold {
+    font-family: "Pretendard", sans-serif;
+    font-weight: 700;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--color-text-primary);
+
+  /* CSS 변수 - 동적 스타일링용 (storybook 등) */
+  --color-brand-primary: #10b981;
+  --color-brand-secondary: #34d399;
+  --color-brand-tertiary: #a3e635;
+  --color-brand-gradient: linear-gradient(90deg, #10b981 0%, #a3e635 100%);
+
+  --color-point-purple: #a855f7;
+  --color-point-blue: #3b82f6;
+  --color-point-cyan: #06b6d4;
+  --color-point-pink: #ec4899;
+  --color-point-rose: #f43f5e;
+  --color-point-orange: #f97316;
+  --color-point-yellow: #eab308;
+
+  --color-background-primary: #0f172a;
+  --color-background-secondary: #1e293b;
+  --color-background-tertiary: #334155;
+  --color-background-inverse: #ffffff;
+
+  --color-interaction-inactive: #94a3b8;
+  --color-interaction-hover: #059669;
+  --color-interaction-pressed: #047857;
+  --color-interaction-focus: #10b981;
+
+  --color-border-primary: #f8fafc32;
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #e2e8f0;
+  --color-text-default: #64748b;
+  --color-text-inverse: #ffffff;
+  --color-text-disabled: #94a3b8;
+
+  --color-status-danger: #dc2626;
+
+  --color-icon-primary: #64748b;
+  --color-icon-inverse: #f8fafc;
+  --color-icon-brand: #10b981;
+}
+
+/* Gradient utility class */
+.bg-brand-gradient {
+  background-image: linear-gradient(90deg, #10b981 0%, #a3e635 100%);
+}
+
+/* React DatePicker 스타일링 */
+.react-datepicker {
+  background-color: transparent !important;
+  border: none !important;
+  font-family: inherit !important;
+}
+
+.react-datepicker__header {
+  background-color: var(--color-background-secondary) !important;
+  border-bottom: 0px !important;
+  padding-top: 16px !important;
+  border-radius: 3px !important;
+}
+
+.react-datepicker__current-month {
+  color: var(--color-text-primary) !important;
+  font-weight: 500 !important;
+}
+
+.react-datepicker__month
+  .react-datepicker__day.react-datepicker__day--outside-month {
+  color: var(--color-text-default) !important;
+}
+
+.react-datepicker__day-name {
+  color: var(--color-text-primary) !important;
+  font-weight: 600 !important;
+}
+
+.react-datepicker__day {
+  color: var(--color-text-primary) !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: var(--color-interaction-hover) !important;
+  border-radius: 0.5rem !important;
+}
+
+.react-datepicker__day--today {
+  color: var(--color-brand-primary) !important;
+  font-weight: 500 !important;
+}
+
+.react-datepicker__day--today.react-datepicker__day--selected {
+  color: var(--color-background-secondary) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background-color: var(--color-brand-primary) !important;
+  color: var(--color-background-secondary) !important;
+  border-radius: 0.5rem !important;
+}
+
+.react-datepicker__day--disabled {
+  color: var(--color-text-disabled) !important;
+}
+
+.react-datepicker__navigation {
+  top: 16px !important;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: var(--color-text-secondary) !important;
+}
+
+.react-datepicker__month {
+  margin: 0 !important;
+}
+
+.react-datepicker__week {
+  width: 2.5rem !important;
+  margin: 2px !important;
+}
+
+.react-datepicker__day,
+.react-datepicker__day-name {
+  width: 2.5rem !important;
+  line-height: 2rem !important;
+  margin: 2px !important;
+}
+
+/* 스크롤바 커스텀 */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-background-tertiary);
+  width: 3px;
+  border-radius: 2px;
+}
